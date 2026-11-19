@@ -1,15 +1,9 @@
 ;; -*- lexical-binding: t; -*-
 
-(defcustom chbm/modern-completion t
-  "Whether or not to use the \"modern\" Emacs completion stack (`vertico',
-`corfu', etc)"
-  :type 'boolean)
-
 (defun chbm/silent-truncate-lines ()
   (setq truncate-lines t))
 
 (use-package minibuffer
-  :unless chbm/modern-completion
   :ensure nil
   :bind (:map minibuffer-visible-completions-up-down-map
 		  ("C-n" . minibuffer-next-completion)
@@ -67,33 +61,38 @@
         completion-category-overrides))
   (setq orderless-matching-styles '(orderless-literal orderless-regexp)))
 
-(defun chbm/capf-prog-mode ()
-  (dolist (fn '(cape-keyword
-                cape-file
-                cape-dabbrev))
-    (add-hook 'completion-at-point-functions
-              fn
-              'append
-              'local)))
+(defun chbm/add-cape-funcs (funcs)
+  (if-let* ((funcs (reverse funcs))
+            (tail (member (cape-capf-trigger #'tempel-complete ?~)
+                          completion-at-point-functions)))
+      (progn
+        (dolist (fn funcs)
+          (setcdr tail (cons fn (cdr tail)))))
+    (dolist (fn funcs)
+      (add-hook 'completion-at-point-functions
+                fn
+                nil
+                'local))))
 
 (use-package cape
   :ensure t
-  :hook ((prog-mode . chbm/capf-prog-mode)))
+  :hook ((prog-mode . (lambda () (chbm/add-cape-funcs
+                                  '(cape-keyword
+                                    cape-file
+                                    cape-dabbrev))))
+         (text-mode . (lambda () (chbm/add-cape-funcs
+                                  '(cape-file
+                                    cape-dabbrev))))))
 
 (use-package vertico
-  :if chbm/modern-completion
   :ensure t
-  :hook (after-init . vertico-mode)
   :config
   (setq vertico-count 10))
 
 (use-package corfu
-  :if chbm/modern-completion
   :ensure t
   :bind (:map corfu-map
           ("RET" . nil))
-  :hook ((after-init . global-corfu-mode)
-	     (after-init . corfu-popupinfo-mode))
   :config
   (setq corfu-cycle t)
   (setq corfu-popupinfo-delay 0.5)
@@ -110,7 +109,7 @@
               ("M-i" . completion-preview-insert-word)
               ("M-n" . completion-preview-next-candidate)
               ("M-p" . completion-preview-prev-candidate)
-              ("M-<return>" . completion-preview-complete)
+              ("M-<return>" . completion-preview-insert)
               ("<tab>" . completion-preview-complete))
   :config
   (setq completion-preview-ignore-case t)
@@ -133,5 +132,15 @@
          (org-mode . chbm/setup-tempel-capf))
   :config
   (setq tempel-path (expand-file-name "templates" user-emacs-directory)))
+
+(defcustom chbm/modern-completion t
+  "Whether or not to use the \"modern\" Emacs completion stack (`vertico',
+`corfu', etc)"
+  :type 'boolean)
+
+(when chbm/modern-completion
+  (add-hook 'after-init-hook #'global-corfu-mode)
+  (add-hook 'after-init-hook #'corfu-popupinfo-mode)
+  (add-hook 'after-init-hook #'vertico-mode))
 
 (provide 'chbm-completion)

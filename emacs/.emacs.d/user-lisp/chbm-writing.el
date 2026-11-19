@@ -10,17 +10,6 @@
     (add-to-list 'eglot-server-programs
                  '(markdown-ts-mode . ("ltex-ls-plus")))))
 
-(defun chbm/local-ltex-ls-plus-lang ()
-  "Sets the language for ltex-ls-plus in the current buffer"
-  (interactive)
-  (let ((lang (completing-read "Language: " '("fr" "en"))))
-    (setq-local eglot-workspace-configuration
-                `(:ltex (:language ,lang
-                         :ignoreOptionalArguments t
-                         :completionEnabled nil
-                         :diagnosticSeverity "information"
-                         :disabledRules (:fr ["FRENCH_WHITESPACE", "TIRET"]))))))
-
 ;; Disabling in favor of the defaults
 ;;
 ;; (use-package jinx
@@ -36,7 +25,10 @@
 
 (use-package auctex
   :ensure t
-  :hook (LaTeX-mode . turn-on-reftex)
+  :hook ((LaTeX-mode . turn-on-reftex)
+         (LaTeX-mode . (lambda ()
+                         (setq-local cape-file-prefix
+                                     '("{")))))
   :mode (("\\.tex\\'" . LaTeX-mode))
   :config
   (setq TeX-auto-save t)
