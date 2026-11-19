@@ -19,15 +19,13 @@ for non-file buffers)"
          ("C-c e r" . eglot-rename)
          ("C-c e s" . eglot))
   :config
-  (setq eglot-autoshutdown t
-        eglot-stay-out-of '("yasnippet") ; Might activate later
-        eglot-ignored-server-capabilities (append eglot-ignored-server-capabilities
+  (setq eglot-autoshutdown t)
+  (setq eglot-stay-out-of '("yasnippet")) ; Might activate later
+  (setq eglot-ignored-server-capabilities (append eglot-ignored-server-capabilities
                                                   '(:inlayHintProvider
                                                     :documentOnTypeFormattingProvider
-                                                    :documentOnTypeFormatting))
-        eglot-send-changes-idle-time 0.6
-        eglot-sync-connect nil
-        eglot-events-buffer-config '(:size 0 :format full))
+                                                    :documentOnTypeFormatting)))
+  (setq eglot-sync-connect nil)
 
   (advice-add 'eglot--workspace-configuration-plist
               :around
