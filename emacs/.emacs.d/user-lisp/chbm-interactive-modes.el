@@ -48,4 +48,11 @@
 ;;   (setq vterm-always-compile-module t)
 ;;   (setq vterm-clear-scrollback-when-clearing t))
 
+(use-package ghostel
+  :ensure t
+  :commands (ghostel)
+  :config
+  (setq ghostel-term "xterm-256color"))
+
+
 (provide 'chbm-interactive-modes)
