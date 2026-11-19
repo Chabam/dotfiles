@@ -127,11 +127,11 @@ account c++14 digit separator"
                                               "--clang-tidy=false"
                                               "--log=error"
                                               "--background-index")))))
-(use-package vala-mode
-  :config
-  (with-eval-after-load 'eglot
-    (add-to-list 'eglot-server-programs
-                 '((vala-mode) . ("vala-language-server")))))
+;; (use-package vala-mode
+;;   :config
+;;   (with-eval-after-load 'eglot
+;;     (add-to-list 'eglot-server-programs
+;;                  '((vala-mode) . ("vala-language-server")))))
 
 (use-package sgml-mode
   :ensure nil

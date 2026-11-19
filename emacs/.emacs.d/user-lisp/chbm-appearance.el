@@ -22,7 +22,7 @@
 (setq tab-bar-show 1)
 
 (use-package rainbow-mode
-  :ensure nil
+  :ensure t
   :commands (rainbow-mode)
   :config
   (setq rainbow-x-colors nil))

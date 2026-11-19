@@ -100,6 +100,7 @@ for non-file buffers)"
   (setq gdb-debuginfod-enable-setting nil))
 
 (use-package dape
+  :ensure t
   :hook ((prog-mode . dape-breakpoint-global-mode)
          (prog-mode . dape-breakpoint-load)
          (kill-emacs . dape-breakpoint-save))
