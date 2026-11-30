@@ -42,17 +42,11 @@
 ;; I ended up not using this at all, if I need a terminal, I'll use
 ;; one. Otherwise, `shell' is just fine.
 ;;
-;; (use-package vterm
-;;   :commands (vterm)
-;;   :config
-;;   (setq vterm-always-compile-module t)
-;;   (setq vterm-clear-scrollback-when-clearing t))
-
-(use-package ghostel
-  :ensure t
-  :commands (ghostel)
+(use-package vterm
+  :commands (vterm)
   :config
-  (setq ghostel-term "xterm-256color"))
-
+  (setq vterm-shell "/bin/bash")
+  (setq vterm-always-compile-module t)
+  (setq vterm-clear-scrollback-when-clearing t))
 
 (provide 'chbm-interactive-modes)
