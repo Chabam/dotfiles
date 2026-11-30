@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+tmp_dir=$(mktemp -d)
+
+rsync -avP chabam@chabam.ca:/var/home/containers/downloads/Soulseek/ $tmp_dir
+
+xdg-open $tmp_dir
