@@ -3,9 +3,9 @@ appindicatorsupport@rgcjonas.gmail.com
 caffeine@patapon.info
 clipboard-indicator@tudmotu.com
 dim-completed-calendar-events@marcinjahn.com
+focus-follows-workspace@christopher.luebbemeier.gmail.com
 fullscreen-avoider@noobsai.github.com
 hotedge@jonathan.jdoda.ca
 legacyschemeautoswitcher@joshimukul29.gmail.com
-media-progress@krypion17
 pip-on-top@rafostar.github.com
 steal-my-focus-window@steal-my-focus-window
