@@ -40,8 +40,8 @@
                  '((LaTeX-mode :language-id "latex") . ("ltex-ls-plus"))))
   (when chbm/emacs-containerized
     (with-eval-after-load 'tex
-      (setq TeX-view-program-list '(("xdg-open" "flatpak-spawn --host xdg-open %o"))))
-    (setq TeX-view-program-selection '((output-pdf "xdg-open")))))
+      (setq TeX-view-program-list '(("xdg-open" "flatpak-spawn --host xdg-open %o")))))
+  (setq TeX-view-program-selection '((output-pdf "xdg-open"))))
 
 ;; Disabling mail in Emacs, i don't use it as much and it brings a lot
 ;; of complexities in my `Containerfile' 🤷
