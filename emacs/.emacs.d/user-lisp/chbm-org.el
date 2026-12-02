@@ -110,7 +110,7 @@
   :config
 
   (setq org-agenda-files '("calendrier.org" "taches.org" "inbox.org" "projets.org"))
-  (setq org-directory "~/Documents/Org")
+  (setq org-directory "~/Org")
   (setq org-src-lang-modes `(("C" . c-ts)
                              ("C++" . c++-ts)
                              ("asymptote" . asy)
