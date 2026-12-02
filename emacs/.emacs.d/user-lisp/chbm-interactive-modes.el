@@ -43,6 +43,7 @@
 ;; one. Otherwise, `shell' is just fine.
 ;;
 (use-package vterm
+  :ensure t
   :commands (vterm)
   :config
   (setq vterm-shell "/bin/bash")
