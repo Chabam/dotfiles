@@ -167,7 +167,21 @@ account c++14 digit separator"
 
 (use-package yaml-ts-mode
   :ensure nil
+  :bind (:map yaml-ts-mode-map
+              ("DEL" . yaml-electric-backspace)
+              ("|" . yaml-electric-bar-and-angle)
+              (">" . yaml-electric-bar-and-angle))
+  :hook (yaml-ts-mode . (lambda ()
+                          ;; Borrowing stuff from `yaml-mode'
+                          (setq-local indent-line-function #'yaml-indent-line)
+                          (setq-local indent-tabs-mode nil)
+                          (setq-local tab-width 2)
+                          (auto-fill-mode -1)))
+
   :mode "\\.yml")
+
+(use-package yaml-mode
+  :ensure t)
 
 (use-package dockerfile-ts-mode
   :ensure nil
