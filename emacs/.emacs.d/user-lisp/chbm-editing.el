@@ -36,6 +36,15 @@
   (column-number-mode)
   (display-line-numbers-mode))
 
+;; Makes Emacs undoable, which is kinda crazy that it's not by default
+(defun chbm/amalgamate-kbd-macro (orig-fun &rest args)
+  "Combine all changes made by a keyboard macro into a single undo step."
+  (with-undo-amalgamate
+    (apply orig-fun args)))
+
+(advice-add 'call-last-kbd-macro :around #'chbm/amalgamate-kbd-macro)
+(advice-add 'kmacro-call-macro :around #'chbm/amalgamate-kbd-macro)
+
 (add-hook 'prog-mode-hook 'chbm/buffer-lines-cols-whitespace)
 (add-hook 'text-mode-hook 'chbm/buffer-lines-cols-whitespace)
 
