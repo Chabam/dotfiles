@@ -10,6 +10,11 @@
     (add-to-list 'eglot-server-programs
                  '(markdown-ts-mode . ("ltex-ls-plus")))))
 
+(use-package ispell
+  :ensure nil
+  :config
+  (setq ispell-program-name "hunspell"))
+
 ;; Disabling in favor of the defaults
 ;;
 ;; (use-package jinx
