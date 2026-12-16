@@ -165,6 +165,9 @@ account c++14 digit separator"
 (use-package clang-format
   :ensure t)
 
+(use-package yaml-mode
+  :ensure t)
+
 (use-package yaml-ts-mode
   :ensure nil
   :bind (:map yaml-ts-mode-map
@@ -179,9 +182,6 @@ account c++14 digit separator"
                           (auto-fill-mode -1)))
 
   :mode "\\.yml")
-
-(use-package yaml-mode
-  :ensure t)
 
 (use-package dockerfile-ts-mode
   :ensure nil
