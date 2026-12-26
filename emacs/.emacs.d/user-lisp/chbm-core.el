@@ -102,4 +102,15 @@
   (with-eval-after-load 'compile
     (remove-hook 'compilation-mode-hook #'tramp-compile-disable-ssh-controlmaster-options))
 
+(add-hook 'after-init-hook #'global-goto-address-mode)
+
+(use-package gptel
+  :ensure t
+  :config
+  (setq gptel-model 'qwen3.5:9B)
+  (setq gptel-backend (gptel-make-ollama "Ollama"
+                        :host "localhost:11434"
+                        :stream t
+                        :models '(qwen3.5:9B))))
+
 (provide 'chbm-core)
